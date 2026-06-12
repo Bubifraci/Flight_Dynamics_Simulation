@@ -1,4 +1,6 @@
-def runge_kutta(f, time, dt, xx, u):
+import numpy
+
+def runge_kutta(f, time: float, dt: float, xx: numpy.array, u: numpy.array):
     t = time + 0.5 * dt
     xd = f(time, xx, u)
     k1 = xd * dt

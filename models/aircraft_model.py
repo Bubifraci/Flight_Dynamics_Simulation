@@ -113,3 +113,31 @@ class AircraftModel:
             C_D_C2L=C_D_C2L, C_La=C_La, C_Ma=C_Ma, C_Md=C_Md, C_Mq=C_Mq, C_Maa=C_Maa,
             C_L0=C_L0, C_D0=C_D0, C_m0=C_m0, C_DG=C_DG, C_mG=C_mG
         )
+    
+    @classmethod
+    def getTwinAirplane(cls):
+        return cls(
+            # Aircraft Physical Parameters 
+            S=Parameter("S", 201.6, Unit.M2),
+            cc=Parameter("cc", 5.33, Unit.M),
+            m=Parameter("m", 73478.0, Unit.KG),
+            I_yy=Parameter("I_yy", 5.559 * 10**6, Unit.KG_M2),
+            T_S=Parameter("T_S", 266.9 * 10**3, Unit.N),
+            dT_dV=Parameter("dT_dV", -554.5, Unit.N_MS1),
+            z_E=Parameter("z_E", 0.6096, Unit.M),
+
+            # Aerodynamic Parameters 
+            C_D_C2L=Parameter("C_D_C2L", 0.042, Unit.NONE),
+            C_La=Parameter("C_La", 4.87, Unit.RAD_1),
+            C_Ma=Parameter("C_Ma", -1.261, Unit.RAD_1),
+            C_Md=Parameter("C_Md", -0.917, Unit.RAD_1),
+            C_Mq=Parameter("C_Mq", -16.0, Unit.RAD_1),
+            C_Maa=Parameter("C_Maa", -6.0, Unit.RAD_1),
+
+            # Configuration Lists [Clean, Land]
+            C_L0=[Parameter("C_L0_clean", 0.20, Unit.NONE), Parameter("C_L0_land", 1.0, Unit.NONE)],
+            C_D0=[Parameter("C_D0_clean", 0.016, Unit.NONE), Parameter("C_D0_land", 0.08, Unit.NONE)],
+            C_m0=[Parameter("C_m0_clean", 0.05, Unit.NONE), Parameter("C_m0_land", -0.2, Unit.NONE)],
+            C_DG=[Parameter("C_DG_clean", 0.0, Unit.NONE), Parameter("C_DG_land", 0.02, Unit.NONE)],
+            C_mG=[Parameter("C_mG_clean", 0.0, Unit.NONE), Parameter("C_mG_land", -0.05, Unit.NONE)]
+        )
